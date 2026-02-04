@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ImmoConsult CRM</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">CRM · ImmoConsult</p>
+        <h1>Immobilien-Verkaufszentrale</h1>
+        <p class="subtitle">Alle Kontakte, Objekte und Leads an einem Ort.</p>
+      </div>
+      <div class="quick-actions">
+        <button class="primary" data-dialog-target="leadDialog">+ Neuer Lead</button>
+        <button data-dialog-target="propertyDialog">+ Neues Objekt</button>
+        <button data-dialog-target="clientDialog">+ Neuer Kunde</button>
+      </div>
+    </header>
+
+    <main class="layout">
+      <section class="panel">
+        <div class="panel-header">
+          <h2>Pipeline</h2>
+          <p>Ausgewählte Leads nach Status.</p>
+        </div>
+        <div class="pipeline" id="pipeline">
+          <!-- Columns injected by JS -->
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-header">
+          <h2>Aufgaben & Termine</h2>
+          <p>Planen Sie Besichtigungen und Rückrufe.</p>
+        </div>
+        <div class="task-grid">
+          <form id="taskForm" class="card">
+            <h3>Neue Aufgabe</h3>
+            <label>
+              Titel
+              <input name="title" placeholder="Besichtigung vorbereiten" required />
+            </label>
+            <label>
+              Fällig am
+              <input name="due" type="date" required />
+            </label>
+            <label>
+              Verantwortlich
+              <input name="owner" placeholder="z. B. Anna Meyer" required />
+            </label>
+            <label>
+              Priorität
+              <select name="priority">
+                <option value="Hoch">Hoch</option>
+                <option value="Mittel" selected>Mittel</option>
+                <option value="Niedrig">Niedrig</option>
+              </select>
+            </label>
+            <button class="primary" type="submit">Aufgabe speichern</button>
+          </form>
+          <div class="card">
+            <h3>Offene Aufgaben</h3>
+            <ul id="taskList" class="list"></ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-header">
+          <h2>Objekt-Portfolio</h2>
+          <p>Aktive Immobilienangebote und Kennzahlen.</p>
+        </div>
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>Objekt</th>
+                <th>Ort</th>
+                <th>Preis</th>
+                <th>Status</th>
+                <th>Verkäufer</th>
+              </tr>
+            </thead>
+            <tbody id="propertyTable"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-header">
+          <h2>Kunden & Interessenten</h2>
+          <p>Wichtige Kontakte mit nächster Aktion.</p>
+        </div>
+        <div class="contacts" id="clientList"></div>
+      </section>
+    </main>
+
+    <dialog id="leadDialog" class="dialog">
+      <form method="dialog" id="leadForm" class="dialog-body">
+        <header>
+          <h3>Neuen Lead erfassen</h3>
+          <button type="button" class="ghost" data-dialog-close>Schließen</button>
+        </header>
+        <label>
+          Name
+          <input name="name" placeholder="Max Mustermann" required />
+        </label>
+        <label>
+          Interesse
+          <input name="interest" placeholder="2-Zimmer Wohnung" required />
+        </label>
+        <label>
+          Status
+          <select name="status">
+            <option>Neu</option>
+            <option>Kontakt aufgenommen</option>
+            <option>Besichtigung</option>
+            <option>Verhandlung</option>
+            <option>Abschluss</option>
+          </select>
+        </label>
+        <label>
+          Nächster Schritt
+          <input name="nextStep" placeholder="Rückruf am Freitag" required />
+        </label>
+        <footer>
+          <button class="primary" type="submit">Lead speichern</button>
+        </footer>
+      </form>
+    </dialog>
+
+    <dialog id="propertyDialog" class="dialog">
+      <form method="dialog" id="propertyForm" class="dialog-body">
+        <header>
+          <h3>Neues Objekt anlegen</h3>
+          <button type="button" class="ghost" data-dialog-close>Schließen</button>
+        </header>
+        <label>
+          Objektname
+          <input name="title" placeholder="City Loft" required />
+        </label>
+        <label>
+          Standort
+          <input name="location" placeholder="Berlin" required />
+        </label>
+        <label>
+          Preis (€)
+          <input name="price" type="number" min="0" step="1000" required />
+        </label>
+        <label>
+          Status
+          <select name="status">
+            <option>Vermarktung</option>
+            <option>Besichtigung</option>
+            <option>Reserviert</option>
+            <option>Verkauft</option>
+          </select>
+        </label>
+        <label>
+          Verkäufer
+          <input name="owner" placeholder="Familie Schmidt" required />
+        </label>
+        <footer>
+          <button class="primary" type="submit">Objekt speichern</button>
+        </footer>
+      </form>
+    </dialog>
+
+    <dialog id="clientDialog" class="dialog">
+      <form method="dialog" id="clientForm" class="dialog-body">
+        <header>
+          <h3>Neuen Kontakt erfassen</h3>
+          <button type="button" class="ghost" data-dialog-close>Schließen</button>
+        </header>
+        <label>
+          Name
+          <input name="name" placeholder="Laura Becker" required />
+        </label>
+        <label>
+          Rolle
+          <select name="role">
+            <option>Käufer</option>
+            <option>Verkäufer</option>
+            <option>Investor</option>
+          </select>
+        </label>
+        <label>
+          E-Mail
+          <input name="email" type="email" placeholder="laura@beispiel.de" required />
+        </label>
+        <label>
+          Nächste Aktion
+          <input name="nextAction" placeholder="Exposé senden" required />
+        </label>
+        <footer>
+          <button class="primary" type="submit">Kontakt speichern</button>
+        </footer>
+      </form>
+    </dialog>
+
+    <script src="app.js"></script>
+  </body>
+</html>
